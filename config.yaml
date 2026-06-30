@@ -1,0 +1,14 @@
+database:
+  ssl_mode: disable
+  max_open_conns: 25
+  max_idle_conns: 5
+  max_lifetime_minutes: 30
+
+http:
+    port: 8080
+    allowed_origins:
+      - "*"
+    read_timeout_secs: 30
+    write_timeout_secs: 30
+    read_header_timeout_secs: 5
+    client_timeout_secs: 10

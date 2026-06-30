@@ -1,0 +1,43 @@
+basePath: /
+definitions:
+  response.Response:
+    properties:
+      data: {}
+      message:
+        type: string
+      status_code:
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: ERP Supply Chain Core Service API
+  title: SCM Core API
+  version: 0.1.0
+paths:
+  /api/promotion-request/print:
+    get:
+      consumes:
+      - application/json
+      produces:
+      - application/pdf
+      responses:
+        "200":
+          description: Promotion Request Form pdf file
+          schema:
+            type: file
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/response.Response'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/response.Response'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/response.Response'
+      summary: Print form to pdf
+      tags:
+      - PromotionRequest
+swagger: "2.0"

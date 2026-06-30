@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: 8.27in 11.69in;
+            margin: 0.35in 0.4in;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 9pt;
+            margin: 0;
+        }
+
+        table {
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1px 5px;
+            vertical-align: top;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+        }
+
+        .section-header {
+            font-size: 10pt;
+            font-weight: bold;
+        }
+
+        .data-table {
+            width: 60%;
+        }
+
+        .data-table td {
+            border-bottom: 1px solid black;
+        }
+
+        .data-table .value-cell {
+            border: 1px solid black;
+        }
+
+        .promo-table {
+            width: 100%;
+        }
+
+        .promo-table th,
+        .promo-table td {
+            border: 1px solid black;
+        }
+
+        .promo-table th {
+            background-color: #d9d9d9;
+            text-align: center;
+        }
+
+        .syarat-col {
+            flex: 1;
+            font-size: 8pt;
+            line-height: 1.35;
+            width: 50%;
+        }
+
+        .syarat-point-title {
+            font-weight: bold;
+            margin-top: 1px;
+        }
+
+        .syarat-indent {
+            margin-left: 10px;
+        }
+
+        .sign-outer-table {
+            width: 100%;
+            border: 2px solid black;
+        }
+
+        .sign-outer-table td {
+            border: 1px solid black;
+            padding: 1px 6px;
+            vertical-align: top;
+        }
+
+        .sign-label {
+            font-weight: bold;
+            font-size: 7.5pt;
+        }
+
+        .sign-dept {
+            text-align: center;
+            font-size: 7pt;
+        }
+
+        .sign-area {
+            min-height: 55px;
+        }
+
+        .sign-name {
+            font-size: 7pt;
+        }
+
+        .sign-flex {
+            display: flex;
+            flex-wrap: wrap;
+            border-top: 1px solid black;
+            border-left: 1px solid black;
+        }
+
+        .sign-flex-item {
+            width: 50%;
+            border-right: 1px solid black;
+            border-bottom: 1px solid black;
+            box-sizing: border-box;
+            padding: 1px 6px;
+        }
+
+        .footer-notes {
+            font-size: 6.5pt;
+            font-style: italic;
+            margin-top: 1px;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+
+        .outlet-table {
+            width: 100%;
+        }
+
+        .outlet-table th,
+        .outlet-table td {
+            border: 1px solid black;
+        }
+
+        .outlet-table th {
+            background-color: #d9d9d9;
+            text-align: center;
+        }
+
+        .check-box {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            border: 1px solid black;
+            text-align: center;
+            line-height: 14px;
+            font-size: 8pt;
+            margin-right: 4px;
+            vertical-align: middle;
+        }
+        .table-diketahui-oleh {
+            margin-top: -2px;
+            border: 2px solid black;
+            display: flex;
+        }
+        .table-diketahui-oleh div {
+            padding: 1px 5px;
+            vertical-align: top;
+            page-break-inside: avoid;
+            border: 1px solid black;
+            margin: -1px -1px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Nomor Form -->
+    <div style="text-align: right; font-size: 8.5pt;">Nomer Form : {{ .NomorForm }}</div>
+    <hr style="border: none; border-top: 1.5px solid black; margin: 3px 0 2px;">
+    <h2 style="text-align: center; font-size: 13pt; margin: 2px 0 6px;">FORMULIR PENGAJUAN PROMOSI / SUPPORT</h2>
+
+    <!-- Nomor Pengajuan -->
+    <table style="width: 60%; margin-bottom: 4px;">
+    </table>
+    
+    <table class="data-table">
+        <tr>
+            <td colspan="2" style="width: 130px; border-bottom: 1px solid black;">Nomor Pengajuan</td>
+            <td style="border: 1px solid black; min-width: 180px;">{{ .NomorPengajuanPemohon }}</td>
+        </tr>
+        <tr>
+            <td colspan="3" class="section-header" style="margin: 0; padding: 1.5pt 0;">A.&emsp;DATA PEMOHON</td>
+        </tr>
+        <tr>
+            <td style="width: 20px;" rowspan="3">1</td>
+            <td style="width: 140px;">Nama Principal</td>
+            <td class="value-cell">{{ .NamaPrincipalPemohon }}</td>
+        </tr>
+        <tr>
+            <td>Nama Distributor</td>
+            <td class="value-cell">{{ .NamaDistributorPemohon }}</td>
+        </tr>
+        <tr>
+            <td>Alamat Kantor</td>
+            <td class="value-cell">{{ .AlamatKantorPemohon }}</td>
+        </tr>
+        <tr>
+            <td rowspan="4">2</td>
+            <td>PIC/Contact Person</td>
+            <td class="value-cell">{{ .PICPemohon }}</td>
+        </tr>
+        <tr>
+            <td>Jabatan</td>
+            <td class="value-cell">{{ .JabatanPemohon }}</td>
+        </tr>
+        <tr>
+            <td>Telpon Kantor</td>
+            <td class="value-cell">{{ .TelpKantorPemohon }}</td>
+        </tr>
+        <tr>
+            <td>Email</td>
+            <td class="value-cell"><a href="mailto:{{ .EmailPemohon }}">{{ .EmailPemohon }}</a></td>
+        </tr>
+    </table>
+
+    <!-- B. KEGIATAN / JENIS PROMOSI -->
+    <div class="section-header">B.&emsp;KEGIATAN / JENIS PROMOSI</div>
+    <div style="margin-left: 20px;">
+        <div style="font-weight: 600; margin-bottom: 3px;">1&emsp;Media Promo</div>
+        <table style="border-collapse: collapse;">
+            {{ range .ListMediaPromo }}
+            <tr>
+                <td style="padding: 1px 4px; border: 1px solid black; width: 20px; text-align: center;">
+                    {{ if .Checked }}&#10003;{{ end }}
+                </td>
+                <td style="border-bottom: 1px solid black;">{{ .Name }}</td>
+            </tr>
+            {{ end }}
+        </table>
+        <div style="font-size: 6.5pt; font-style: italic; margin-top: 3px;">* Coret yang tidak perlu</div>
+    </div>
+
+    <!-- C. PROMO YANG DIAJUKAN -->
+    <div class="section-header">C.&emsp;PROMO YANG DIAJUKAN</div>
+    <table class="promo-table">
+        <thead>
+            <tr>
+                <th style="width: 30px;">No.</th>
+                <th>Nama Produk</th>
+                <th style="width: 120px;">Periode</th>
+                <th style="width: 50px;">Jumlah</th>
+                <th>Nama Outlet</th>
+                <th style="width: 90px;">Biaya</th>
+                <th>Keterangan</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{ range .ListPromoDiajukan }}
+            <tr>
+                <td style="text-align: center;">{{ .No }}</td>
+                <td>{{ .NamaProduk }}</td>
+                <td style="text-align: center;">{{ .Periode.Start }} - {{ .Periode.End }}</td>
+                <td style="text-align: center;">{{ .Jumlah }}</td>
+                <td>{{ .NamaOutlet }}</td>
+                <td>{{ .Biaya }}</td>
+                <td>{{ .Keterangan }}</td>
+            </tr>
+            {{ end }}
+        </tbody>
+    </table>
+
+    <!-- D. SYARAT DAN KETENTUAN -->
+    <div class="section-header">D.&emsp;SYARAT DAN KETENTUAN</div>
+    <div style="display: flex; gap: 16px; margin-left: 10px;">
+        <div class="syarat-col" style="border-right: 1px solid black;">
+            <div class="syarat-point-title">1&emsp;Invoice</div>
+            <div class="syarat-indent">
+                <div>- Invoice diberikan maksimal 7 hari kerja setelah form pengajuan disetujui</div>
+                <div>- Pembayaran wajib dilakukan setelah maksimal 10 hari kerja setelah Invoice diterima, dan nominal yang dibayarkan sesuai dengan jumlah nominal yang tertera di Invoice</div>
+                <div>- Pemohon wajib memberikan bukti transfer melalui email dan atau Whatsapp resmi perusahaan, kepada : PIC FAT</div>
+                <div>- Pemohon wajib menyertakan NPWP perusahaan</div>
+            </div>
+            <div class="syarat-point-title">2&emsp;Sistem Pembayaran</div>
+            <div class="syarat-indent">
+                <div>- Pembayaran dimuka hanya melalui transfer ke Rekening Perusahaan</div>
+                <div>- Mengikuti skema kerjasama</div>
+                <div>- Nomer Rekening Perusahaan Bank Danamon, No Rek : 360-254-8467</div>
+                <div>- Nama Rekening : PT Kreanova Pharmaret</div>
+                <div>- Pembayaran dianggap lunas apabila sudah terkonfirmasi masuk ke dalam rekening bank oleh PIC FAT</div>
+            </div>
+            <div class="syarat-point-title">3&emsp;SPG/SPB</div>
+            <div class="syarat-indent">
+                <div>- Penempatan SPG/SPB wajib memenuhi ketentuan Apotek Roxy (Standar Grooming, Budaya, dan Tata Tertib Apotek Roxy)</div>
+                <div>- Apotek Roxy berhak melakukan review terhadap SPG/SPB berdasarkan ketentuan Apotek Roxy</div>
+            </div>
+        </div>
+        <div class="syarat-col">
+            <div class="syarat-indent" style="margin-top: 0;">
+                <div>- SPG/SPB Wajib melampirkan Foto Copy KTP saat screening</div>
+                <div>- Formulir ini merupakan surat pengantar bagi kegiatan promosi yang berjalan di Apotek Roxy</div>
+            </div>
+            <div class="syarat-point-title">4&emsp;Media Promo/Branding</div>
+            <div class="syarat-indent">
+                <div>- Untuk media promo/branding wajib menyertakan design pada lampiran form yang diisi</div>
+                <div>- Untuk material promosi (lemari/rak display, dsb) setelah periode promosi berakhir material promosi diambil kembali oleh supplier sewa berakhir Ya / Tidak</div>
+                <div>- Material promosi harap diambil maksimal 7 hari setelah periode sewa berakhir</div>
+            </div>
+            <div class="syarat-point-title">5&emsp;Contact Person</div>
+            <div class="syarat-indent">
+                <div>Terkait informasi dalam form ini dapat menghubungi Contact Person resmi Apotek Roxy :</div>
+                <div>Departemen Business Development</div>
+                <div>HP : 0811-1706-3751</div>
+                <div>E-mail : business.development@apotekroxy.com</div>
+                <div style="margin-top: 2px;">Departemen Finance and Tax (FAT)</div>
+                <div>HP : 0895-3236-85761</div>
+                <div>E-mail : finance_ar@apotekroxy.com</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SIGN SECTION -->
+    <table class="sign-outer-table">
+        <tr>
+            <td rowspan="3" style="font-weight: 600; width: 17%;">a. Diajukan oleh</td>
+            <td style="height: 55px; text-align: center; width: 33%;">Pemohon</td>
+            <td rowspan="3" style="font-weight: 600; width: 17%;">b. Disetujui oleh</td>
+            <td style="height: 55px; text-align: center; width: 33%;">Departemen Business Development</td>
+        </tr>
+        <tr>
+            <td style="font-size: 7pt;">Nama&nbsp;&nbsp;&nbsp;: {{ .DiajukanOleh.Nama }}</td>
+            <td style="font-size: 7pt;">Nama&nbsp;&nbsp;&nbsp;: {{ .DisetujuiOleh.Nama }}</td>
+        </tr>
+        <tr>
+            <td style="font-size: 7pt;">Jabatan : {{ .DiajukanOleh.Jabatan }}</td>
+            <td style="font-size: 7pt;">Jabatan : {{ .DisetujuiOleh.Jabatan }}</td>
+        </tr>
+    </table>
+    <table class="sign-outer-table" style="margin-top: -2px;">
+        <tr>
+            <td rowspan="6" style="font-weight: 600; width: 17%; border: 1px solid black;">c. Diketahui oleh</td>
+            <td style="height: 55px; text-align: center; width: 33%;">{{ (index .DiketahuiOleh 0).Title }}</td>
+            <td rowspan="6" style="font-weight: 600; width: 17%; border: 1px solid black;"></td>
+            <td style="height: 55px; text-align: center; width: 33%;">{{ (index .DiketahuiOleh 2).Title }}</td>
+        </tr>
+        <tr>
+            <td style="font-size: 7pt;">Nama&nbsp;&nbsp;&nbsp;: {{ (index .DiketahuiOleh 0).Nama }}</td>
+            <td style="font-size: 7pt;">Nama&nbsp;&nbsp;&nbsp;: {{ (index .DiketahuiOleh 2).Nama }}</td>
+        </tr>
+        <tr>
+            <td style="font-size: 7pt;">Jabatan : {{ (index .DiketahuiOleh 0).Jabatan }}</td>
+            <td style="font-size: 7pt;">Jabatan : {{ (index .DiketahuiOleh 2).Jabatan }}</td>
+        </tr>
+        <tr>
+            <td style="height: 55px; text-align: center; width: 33%;">{{ (index .DiketahuiOleh 1).Title }}</td>
+            <td style="height: 55px; text-align: center; width: 33%;">{{ (index .DiketahuiOleh 3).Title }}</td>
+        </tr>
+        <tr>
+            <td style="font-size: 7pt;">Nama&nbsp;&nbsp;&nbsp;: {{ (index .DiketahuiOleh 1).Nama }}</td>
+            <td style="font-size: 7pt;">Nama&nbsp;&nbsp;&nbsp;: {{ (index .DiketahuiOleh 3).Nama }}</td>
+        </tr>
+        <tr>
+            <td style="font-size: 7pt;">Jabatan : {{ (index .DiketahuiOleh 1).Jabatan }}</td>
+            <td style="font-size: 7pt;">Jabatan : {{ (index .DiketahuiOleh 3).Jabatan }}</td>
+        </tr>
+    </table>
+
+    <!-- Footer notes -->
+    <div class="footer-notes">
+        <div>* Formulir pengajuan sah dan berlaku apabila formulir asli sudah ditandatangani dan disetujui oleh departemen Business Development</div>
+        <div>* Kolom diajukan diisi oleh supplier, kolom diketahui dan disetujui diisi oleh pihak Apotek Roxy</div>
+        <div>* Pemohon wajib mencantumkan identitas yang sesuai serta memberikan stempel resmi perusahaan</div>
+        <div>* Pemohon merupakan pihak ditunjuk yang sah diberikan otorisasi oleh perusahaan untuk melakukan pengajuan ke Apotek Roxy</div>
+    </div>
+
+    <!-- PAGE 2+: LIST OUTLET BRANDING -->
+    {{ if .ListOutletBranding }}
+    <div class="page-break">
+        <h3 style="text-align: center; font-size: 12pt; margin: 0 0 8px;">LIST OUTLET BRANDING RADIANT GROUP</h3>
+        <table class="outlet-table">
+            <thead>
+                <tr>
+                    <th style="width: 30px;">No.</th>
+                    <th>Branding</th>
+                    <th style="width: 80px;">Periode</th>
+                    <th style="width: 55px;">Jumlah<br>Apotek</th>
+                    <th>Nama Outlet</th>
+                    <th style="width: 60px;">Biaya</th>
+                    <th style="width: 80px;">Keterangan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {{ range .ListOutletBranding }}
+                <tr>
+                    <td style="text-align: center;">{{ .No }}</td>
+                    <td>{{ .Branding }}</td>
+                    <td style="text-align: center;">{{ .Periode.Start }}<br>{{ .Periode.End }}</td>
+                    <td style="text-align: center;">{{ .JumlahApotek }}</td>
+                    <td>{{ .NamaOutlet }}</td>
+                    <td>{{ .Biaya }}</td>
+                    <td>{{ .Keterangan }}</td>
+                </tr>
+                {{ end }}
+            </tbody>
+        </table>
+    </div>
+    {{ end }}
+
+</body>
+
+</html>

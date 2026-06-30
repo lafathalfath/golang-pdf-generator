@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page {
+            size: 8.27in 12.99in;
+            margin-bottom: 0.4in;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            page-break-inside: auto;
+        }
+
+        .main-table {
+            width: 100%;
+        }
+
+        .main-table th,
+        .main-table td {
+            border: 1px solid black;
+        }
+
+        .main-table th {
+            background: #8c8c8c;
+        }
+
+        th,
+        td {
+            padding: 6px;
+            font-size: 11px;
+            vertical-align: top;
+        }
+
+        thead {
+            display: table-header-group;
+        }
+
+        tr {
+            page-break-inside: avoid;
+            page-break-after: auto;
+        }
+
+        .header-wrapper {
+            margin-bottom: 10px;
+        }
+
+        .header-flex {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .remarks-table,
+        .remarks-table td {
+            border: none !important;
+        }
+
+        .remarks-table {
+            width: 100%;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        .qr-image {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+        }
+
+        .signature-box {
+            height: 60px;
+            min-width: 120px;
+        }
+    </style>
+</head>
+
+<body>
+    <table class="main-table">
+        <thead>
+            <!-- HEADER -->
+            <tr>
+                <td colspan="11" style="border:none;">
+                    <div class="header-wrapper">
+                        <div class="header-flex">
+                            <div>
+                                <div style="font-size:14px;font-weight:bold;">{{ .Company }}</div>
+                                <div>{{ .Address }}</div>
+                            </div>
+                            <div style="text-align:center;">
+                                <div>{{ .DocumentNo }}</div>
+                                <div>INVOICE</div>
+                            </div>
+                            <div><img class="qr-image" src="data:image/png;base64,{{ .QRCode }}" /></div>
+                        </div>
+
+                        <!-- REMARKS -->
+                        <table class="remarks-table">
+                            <tr>
+                                <td>Izin PBF</td>
+                                <td>></td>
+                                <td>{{ .IzinPBF }}</td>
+
+                                <td>No. Reff</td>
+                                <td>></td>
+                                <td>{{ .NoReff }}</td>
+
+                                <td>Keterangan</td>
+                                <td>></td>
+                                <td>{{ .Keterangan }}</td>
+                            </tr>
+                            <tr>
+                                <td>Tujuan</td>
+                                <td>></td>
+                                <td>{{ .Tujuan }}</td>
+
+                                <td>Tanggal</td>
+                                <td>></td>
+                                <td>{{ .Tanggal }}</td>
+                            </tr>
+                            <tr>
+                                <td>No. CBOD</td>
+                                <td>></td>
+                                <td>{{ .NoCBOD }}</td>
+
+                                <td>Tanggal JT</td>
+                                <td>></td>
+                                <td>{{ .TanggalJT }}</td>
+                            </tr>
+                        </table>
+                    </div>
+                </td>
+            </tr>
+
+            <!-- TABLE HEADER -->
+            <tr>
+                <th>No</th>
+                <th>ID Barang</th>
+                <th>Nama Barang</th>
+                <th>Barcode</th>
+                <th>Nomor Batch</th>
+                <th>Qty</th>
+                <th>Isi</th>
+                <th>Sat</th>
+                <th>HNA</th>
+                <th>Disc (%)</th>
+                <th>DPP (Rp)</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {{ range .Items }}
+            <tr>
+                <td>{{ .No }}</td>
+                <td>{{ .IDBarang }}</td>
+                <td>{{ .NamaBarang }}</td>
+                <td>{{ .Barcode }}</td>
+                <td>{{ .NomorBatch }}</td>
+                <td>{{ .Qty }}</td>
+                <td>{{ .Isi }}</td>
+                <td>{{ .Sat }}</td>
+                <td>{{ .HNA }}</td>
+                <td>{{ .Disc }}</td>
+                <td>{{ .DPP }}</td>
+            </tr>
+            {{ end }}
+        </tbody>
+    </table>
+</body>
+
+</html>
